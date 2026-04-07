@@ -1,0 +1,16 @@
+[Unit]
+Description=Gunicorn daemon for Symplichain
+After=network.target
+
+[Service]
+User=ubuntu
+Group=www-data
+WorkingDirectory=/home/ubuntu/symplichain/backend
+EnvironmentFile=/home/ubuntu/symplichain/backend/.env
+ExecStart=/home/ubuntu/symplichain/venv/bin/gunicorn \
+    --workers 3 \
+    --bind unix:/home/ubuntu/symplichain/gunicorn.sock \
+    symplichain.wsgi:application
+
+[Install]
+WantedBy=multi-user.target
